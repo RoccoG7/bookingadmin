@@ -40,13 +40,13 @@ jobs:
           install -m 700 -d ~/.ssh
           printf '%s\n' "$SSH_PRIVATE_KEY" > ~/.ssh/id_ed25519
           chmod 600 ~/.ssh/id_ed25519
-          ssh-keyscan -H 83.222.26.124 >> ~/.ssh/known_hosts
+          ssh-keyscan -H 194.226.98.213 >> ~/.ssh/known_hosts
 
       - name: Deploy static files
         run: |
           rsync -az --delete \
             -e 'ssh -i ~/.ssh/id_ed25519 -o IdentitiesOnly=yes' \
-            dist/ root@83.222.26.124:/var/www/app.bookingtest.ru/
+            dist/ root@194.226.98.213:/var/www/app.bookingtest.ru/
 
       - name: Verify deployed site
         run: curl --fail --show-error --retry 5 --retry-delay 3 https://app.bookingtest.ru/
